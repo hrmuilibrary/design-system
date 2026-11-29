@@ -76,6 +76,10 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
 
   if (!isValidElement(children)) return children;
 
+  // When portaled, the bubble leaves the DOM subtree that carries the `.dark`
+  // class. Read the anchor's context so the bubble renders with the same theme.
+  const isDark = !!anchorRef.current?.closest('.dark');
+
   const childProps = (children.props ?? {}) as Record<string, unknown>;
   const trigger = cloneElement(children, {
     onMouseEnter: show,
@@ -93,6 +97,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       style={effectivePortalTarget ? style : undefined}
       className={cn(
         'z-50 whitespace-pre-wrap w-max rounded-md bg-fg-default text-bg-default shadow-z3 pointer-events-none select-none',
+        effectivePortalTarget && isDark && 'dark',
         sizeStyles[size],
         !effectivePortalTarget && ['absolute', sidePosition[side]],
         className,
