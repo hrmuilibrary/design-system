@@ -3,6 +3,7 @@ import { cloneElement, forwardRef, isValidElement, useId, useRef, useState } fro
 import { cn } from '../../lib/cn';
 import { mergeRefs } from '../../lib/mergeRefs';
 import { useFloatingPosition, type FloatingSide } from '../../lib/useFloatingPosition';
+import { usePortalContainer } from '../../lib/PortalContext';
 import type { TooltipProps, TooltipSide, TooltipSize } from './Tooltip.types';
 
 const sizeStyles: Record<TooltipSize, string> = {
@@ -52,10 +53,13 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
   const anchorRef = useRef<HTMLSpanElement>(null);
   const tooltipId = useId();
 
+  const contextContainer = usePortalContainer();
+  const effectivePortalTarget = portalTarget === undefined ? contextContainer : portalTarget;
+
   const { style, arrowStyle, resolvedSide } = useFloatingPosition({
     anchor: anchorRef,
     panel: panelEl,
-    open: open && !!portalTarget,
+    open: open && !!effectivePortalTarget,
     side,
     offset: 8,
   });
@@ -82,19 +86,19 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
 
   const bubble = (
     <span
-      ref={portalTarget ? setPanelEl : undefined}
+      ref={effectivePortalTarget ? setPanelEl : undefined}
       role="tooltip"
       id={tooltipId}
-      style={portalTarget ? style : undefined}
+      style={effectivePortalTarget ? style : undefined}
       className={cn(
         'z-50 whitespace-pre-wrap w-max rounded-md bg-fg-default text-bg-default shadow-z3 pointer-events-none select-none',
         sizeStyles[size],
-        !portalTarget && ['absolute', sidePosition[side]],
+        !effectivePortalTarget && ['absolute', sidePosition[side]],
         className,
       )}
     >
       {content}
-      {portalTarget ? (
+      {effectivePortalTarget ? (
         <span
           aria-hidden
           style={arrowStyle}
@@ -110,10 +114,10 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     <span
       ref={mergeRefs(ref, anchorRef)}
       data-test-id={dataTestId}
-      className={cn('inline-flex', !portalTarget && 'relative')}
+      className={cn('inline-flex', !effectivePortalTarget && 'relative')}
     >
       {trigger}
-      {open && (portalTarget ? createPortal(bubble, portalTarget) : bubble)}
+      {open && (effectivePortalTarget ? createPortal(bubble, effectivePortalTarget) : bubble)}
     </span>
   );
 });
