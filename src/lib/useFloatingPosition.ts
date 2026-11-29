@@ -17,6 +17,8 @@ export interface UseFloatingPositionOptions {
   shift?: boolean;
   /** Sets the panel's `min-width` to the anchor's width (e.g. a select-style menu). */
   matchAnchorWidth?: boolean;
+  /** Applies `maxWidth` (or `maxHeight` for horizontal sides) to keep the panel within the viewport. Re-positions after the panel resizes due to text wrapping. */
+  constrainToViewport?: boolean;
   /** Changing this re-measures the panel — for content whose size changes while open. */
   recomputeKey?: unknown;
   zIndex?: number;
@@ -50,6 +52,7 @@ export function useFloatingPosition({
   flip = true,
   shift = true,
   matchAnchorWidth = false,
+  constrainToViewport = false,
   recomputeKey,
   zIndex = 50,
 }: UseFloatingPositionOptions): FloatingPosition {
@@ -166,6 +169,17 @@ export function useFloatingPosition({
         };
       }
 
+      let maxWidth: number | undefined;
+      if (constrainToViewport) {
+        if (resolvedIsVertical) {
+          maxWidth = viewportWidth - 2 * VIEWPORT_MARGIN;
+        } else if (resolvedSide === 'right') {
+          maxWidth = viewportWidth - anchorRect.right - offset - VIEWPORT_MARGIN;
+        } else {
+          maxWidth = anchorRect.left - offset - VIEWPORT_MARGIN;
+        }
+      }
+
       setPosition({
         style: {
           position: 'fixed',
@@ -173,6 +187,7 @@ export function useFloatingPosition({
           left,
           zIndex,
           ...(matchAnchorWidth ? { minWidth: anchorRect.width } : {}),
+          ...(maxWidth !== undefined ? { maxWidth } : {}),
         },
         arrowStyle,
         resolvedSide,
@@ -182,11 +197,17 @@ export function useFloatingPosition({
     compute();
     window.addEventListener('resize', compute);
     document.addEventListener('scroll', compute, { capture: true, passive: true });
+
+    // Re-position when the panel resizes (e.g. text wraps after maxWidth is applied).
+    const ro = new ResizeObserver(compute);
+    ro.observe(panel);
+
     return () => {
       window.removeEventListener('resize', compute);
       document.removeEventListener('scroll', compute, { capture: true });
+      ro.disconnect();
     };
-  }, [open, anchor, panel, side, align, offset, flip, shift, matchAnchorWidth, recomputeKey]);
+  }, [open, anchor, panel, side, align, offset, flip, shift, matchAnchorWidth, constrainToViewport, recomputeKey, zIndex]);
 
   return position;
 }

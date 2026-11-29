@@ -62,6 +62,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
     open: open && !!effectivePortalTarget,
     side,
     offset: 8,
+    constrainToViewport: true,
   });
 
   const show = () => {
