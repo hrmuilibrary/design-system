@@ -76,9 +76,45 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
 
   if (!isValidElement(children)) return children;
 
-  // When portaled, the bubble leaves the DOM subtree that carries the `.dark`
-  // class. Read the anchor's context so the bubble renders with the same theme.
-  const isDark = !!anchorRef.current?.closest('.dark');
+  // The bubble portals into document.body or an enclosing dialog — either way
+  // it may land inside a .dark ancestor, making semantic tokens resolve to
+  // dark-mode values. The tooltip is intentionally "inverted": bg = fg-default,
+  // text = bg-default. We read both values from the anchor's computed context
+  // and apply them as inline styles so the bubble always gets the right
+  // inversion regardless of where it lands. We also override the CSS custom
+  // properties for fg/icon tokens on the bubble so that content elements that
+  // use text-fg-default (or similar) inherit the bubble's text colour instead
+  // of the dark-mode white, which would make them invisible on a white bubble.
+  let portalColorStyle: Record<string, string> = {};
+  let arrowBorderColor: string | undefined;
+  if (effectivePortalTarget && anchorRef.current) {
+    const cs = getComputedStyle(anchorRef.current);
+    const fg = cs.getPropertyValue('--color-fg-default').trim();
+    const bg = cs.getPropertyValue('--color-bg-default').trim();
+    if (fg) {
+      portalColorStyle = {
+        backgroundColor: fg,
+        color: bg,
+        // Override fg token variables so content inside the bubble inherits
+        // the bubble's text colour, not the surrounding dark-mode values.
+        '--color-fg-default': bg,
+        '--color-fg-secondary': bg,
+        '--color-fg-tertiary': bg,
+        '--color-icon-primary': bg,
+        '--color-icon-secondary': bg,
+      };
+      arrowBorderColor = fg;
+    }
+  }
+
+  // Maps resolvedSide → the specific border-side CSS property that carries
+  // the arrow triangle's fill color (the other three sides are transparent).
+  const arrowBorderSideProp: Record<FloatingSide, string> = {
+    top: 'borderTopColor',
+    bottom: 'borderBottomColor',
+    left: 'borderLeftColor',
+    right: 'borderRightColor',
+  };
 
   const childProps = (children.props ?? {}) as Record<string, unknown>;
   const trigger = cloneElement(children, {
@@ -94,10 +130,12 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       ref={effectivePortalTarget ? setPanelEl : undefined}
       role="tooltip"
       id={tooltipId}
-      style={effectivePortalTarget ? style : undefined}
+      style={{
+        ...(effectivePortalTarget ? style : undefined),
+        ...portalColorStyle,
+      }}
       className={cn(
         'z-50 whitespace-pre-wrap w-max rounded-md bg-fg-default text-bg-default shadow-z3 pointer-events-none select-none',
-        effectivePortalTarget && isDark && 'dark',
         sizeStyles[size],
         !effectivePortalTarget && ['absolute', sidePosition[side]],
         className,
@@ -107,7 +145,10 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       {effectivePortalTarget ? (
         <span
           aria-hidden
-          style={arrowStyle}
+          style={{
+            ...arrowStyle,
+            ...(arrowBorderColor ? { [arrowBorderSideProp[resolvedSide]]: arrowBorderColor } : {}),
+          }}
           className={cn('absolute h-0 w-0 border-4', arrowBorderStyles[resolvedSide])}
         />
       ) : (
