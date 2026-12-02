@@ -146,12 +146,16 @@ export function Popover({
             data-side={resolvedSide}
             data-test-id={dataTestId}
             style={style}
-            className={cn(
-              'fixed z-50 max-w-60 max-h-54 overflow-auto rounded-lg border border-border-default bg-bg-default p-3 text-fg-default shadow-z4',
-              className,
-            )}
+            className="fixed z-50 max-w-60"
           >
-            {content}
+            <div
+              className={cn(
+                'max-h-54 overflow-auto rounded-lg border border-border-default bg-bg-default p-3 text-fg-default shadow-z4',
+                className,
+              )}
+            >
+              {content}
+            </div>
             {showArrow && (
               <span
                 aria-hidden
