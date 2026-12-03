@@ -21,7 +21,6 @@ export interface UseFloatingPositionOptions {
   constrainToViewport?: boolean;
   /** Changing this re-measures the panel — for content whose size changes while open. */
   recomputeKey?: unknown;
-  zIndex?: number;
 }
 
 export interface FloatingPosition {
@@ -54,7 +53,6 @@ export function useFloatingPosition({
   matchAnchorWidth = false,
   constrainToViewport = false,
   recomputeKey,
-  zIndex = 50,
 }: UseFloatingPositionOptions): FloatingPosition {
   const [position, setPosition] = useState<FloatingPosition>({
     style: { position: 'fixed', top: 0, left: 0, visibility: 'hidden' },
@@ -185,7 +183,6 @@ export function useFloatingPosition({
           position: 'fixed',
           top,
           left,
-          zIndex,
           ...(matchAnchorWidth ? { minWidth: anchorRect.width } : {}),
           ...(maxWidth !== undefined ? { maxWidth } : {}),
         },
@@ -207,7 +204,19 @@ export function useFloatingPosition({
       document.removeEventListener('scroll', compute, { capture: true });
       ro.disconnect();
     };
-  }, [open, anchor, panel, side, align, offset, flip, shift, matchAnchorWidth, constrainToViewport, recomputeKey, zIndex]);
+  }, [
+    open,
+    anchor,
+    panel,
+    side,
+    align,
+    offset,
+    flip,
+    shift,
+    matchAnchorWidth,
+    constrainToViewport,
+    recomputeKey,
+  ]);
 
   return position;
 }
