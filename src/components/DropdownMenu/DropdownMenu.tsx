@@ -162,8 +162,6 @@ export const DropdownContent = forwardRef<HTMLDivElement, DropdownContentProps>(
       matchAnchorWidth: matchTriggerWidth,
     });
 
-    console.log(style);
-
     useEffect(() => {
       if (!open) return;
       const onDoc = (e: MouseEvent) => {
