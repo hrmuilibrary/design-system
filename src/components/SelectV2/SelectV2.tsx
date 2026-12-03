@@ -323,7 +323,6 @@ export const SelectV2 = forwardRef<Instance, SelectV2Props>(function SelectV2(pr
     error = false,
     required = true,
     loading = false,
-    clearable = true,
     searchable,
     virtualized = false,
     emptyText,
@@ -344,6 +343,7 @@ export const SelectV2 = forwardRef<Instance, SelectV2Props>(function SelectV2(pr
   // discriminated union, so it can't be pulled in by the plain destructure
   // above without widening every other field to a union type.
   const singleLine = props.isMulti ? !!props.singleLine : false;
+  const clearable = isMulti || props.clearable;
 
   const t = SELECT_V2_TRANSLATIONS[locale];
   const resolvedPlaceholder = placeholder ?? t.placeholder;
