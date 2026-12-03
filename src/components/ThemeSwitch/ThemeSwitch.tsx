@@ -34,7 +34,7 @@ export const ThemeSwitch = forwardRef<HTMLInputElement, ThemeSwitchProps>(functi
         />
         <span
           className={cn(
-            'inline-flex h-8 w-16 items-center justify-between rounded-full border px-2 transition-colors',
+            'inline-flex h-8 w-16 items-center justify-between rounded-full border border-border-default px-2 transition-colors',
             'peer-checked:bg-gray-700 dark:bg-gray-700 dark:peer-checked:bg-gray-900',
             'peer-focus-visible:ring-2 peer-focus-visible:ring-brand-300 peer-focus-visible:ring-offset-2',
           )}
