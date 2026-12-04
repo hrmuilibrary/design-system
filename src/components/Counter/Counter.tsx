@@ -3,6 +3,7 @@ import { Minus, Plus } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { Input } from '../Input';
 import type { CounterProps } from './Counter.types';
+import { createTestId } from '../../lib/testId';
 
 const addonButtonClass =
   'inline-flex items-center justify-center text-fg-secondary transition-colors hover:text-fg-default disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none';
@@ -31,6 +32,7 @@ export const Counter = forwardRef<HTMLInputElement, CounterProps>(function Count
   const isControlled = value !== undefined;
   const [internalValue, setInternalValue] = useState(defaultValue);
   const committedValue = isControlled ? value : internalValue;
+  const testId = createTestId(dataTestId);
 
   // A plain string draft, separate from the committed numeric value — so
   // clearing the field doesn't immediately snap back to a number, and an
@@ -89,6 +91,7 @@ export const Counter = forwardRef<HTMLInputElement, CounterProps>(function Count
           disabled={disabled || committedValue <= min}
           onClick={decrease}
           aria-label="Decrease"
+          data-test-id={testId('decrease')}
           className={addonButtonClass}
         >
           <Minus className="size-4" />
@@ -100,6 +103,7 @@ export const Counter = forwardRef<HTMLInputElement, CounterProps>(function Count
           disabled={disabled || committedValue >= max}
           onClick={increase}
           aria-label="Increase"
+          data-test-id={testId('increase')}
           className={addonButtonClass}
         >
           <Plus className="size-4" />
