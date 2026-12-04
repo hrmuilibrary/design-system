@@ -9,6 +9,7 @@ import type {
   SnackbarProviderProps,
   SnackbarVariant,
 } from './Snackbar.types';
+import { createTestId } from '../../lib/testId';
 
 const variantStyles: Record<SnackbarVariant, { container: string; icon: LucideIcon }> = {
   success: { container: 'bg-gray-900 dark:bg-gray-700 text-white', icon: CheckCircle2 },
@@ -47,7 +48,7 @@ export function SnackbarProvider({
   children,
   dataTestId,
   position: defaultPosition = 'bottom-center',
-}: SnackbarProviderProps) {
+}: Readonly<SnackbarProviderProps>) {
   const [items, setItems] = useState<SnackbarItem[]>([]);
   const timers = useRef<Map<string, ReturnType<typeof setTimeout>>>(new Map());
 
@@ -106,6 +107,8 @@ export function SnackbarProvider({
               >
                 {group.map((i) => {
                   const { container, icon: Icon } = variantStyles[i.variant ?? 'neutral'];
+                  const groupTestId = createTestId(i.dataTestId);
+
                   return (
                     <div
                       key={i.id}
@@ -120,7 +123,9 @@ export function SnackbarProvider({
                         className={cn('h-5 w-5 shrink-0', iconColor[i.variant ?? 'neutral'])}
                         aria-hidden
                       />
-                      <p className="flex-1 text-p-std">{i.message}</p>
+                      <p data-test-id={groupTestId('text')} className="flex-1 text-p-std">
+                        {i.message}
+                      </p>
                       {i.action && (
                         <button
                           type="button"
@@ -137,6 +142,7 @@ export function SnackbarProvider({
                         type="button"
                         onClick={() => dismiss(i.id)}
                         aria-label="Close"
+                        data-test-id={groupTestId('close')}
                         className="shrink-0 p-1 rounded-md text-white/70 hover:text-white hover:bg-white/10"
                       >
                         <X className="h-4 w-4" />
