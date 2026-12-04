@@ -112,7 +112,10 @@ function DropdownIndicator(props: Readonly<ComponentProps<typeof RSComponents.Dr
   // `dropdownIcon` is threaded through `selectProps`, same as `dataTestId`.
   const { dropdownIcon } = props.selectProps as unknown as { dropdownIcon?: ReactNode };
   return (
-    <RSComponents.DropdownIndicator {...props}>
+    <RSComponents.DropdownIndicator
+      {...props}
+      innerProps={withTestId(props.innerProps, selectTestId(props.selectProps, 'chevron'))}
+    >
       {dropdownIcon ?? (
         <ChevronDown
           className={cn(

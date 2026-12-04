@@ -269,6 +269,7 @@ export const Tab = forwardRef<HTMLButtonElement, TabProps>(function Tab(
               'text-label-xs font-semibold tabular-nums leading-none transition-colors',
               active ? badgeStyles[variant].on : badgeStyles[variant].off,
             )}
+            data-test-id={testId('badge')}
           >
             {badge}
           </span>
