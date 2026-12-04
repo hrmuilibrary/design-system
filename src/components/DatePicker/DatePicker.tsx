@@ -118,7 +118,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   {
     value,
     onChange,
-    clearable = true,
+    clearable = false,
     range = false,
     rangeValue,
     onChangeRange,
