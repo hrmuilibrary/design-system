@@ -48,10 +48,12 @@ const employeeOptions: SelectV2Option[] = [
   { value: 8, label: 'Sona Karen Arshakyan', description: 'C# Back-end Developer' },
   { value: 9, label: 'Sheridan Paul Goodwin', description: 'Advisor' },
   { value: 10, label: 'Mary Anne Keller', description: 'HR Partner' },
+  { value: 11, label: 'Hakob Hakobyan', description: 'QA Engineer' },
+  { value: 12, label: 'Aram Hakobyan', description: 'DevOps Engineer' },
 ];
 
 const multiWordSearchHelperText =
-  'Try "Abel Emm", "keller adam", "aram" or "Ani Muradyan" — every word must match, in any order.';
+  'Try "Abel Emm", "keller adam", "aram" or "Hakob Hakobyan" — every word must match its own word, in any order.';
 
 const bigOptions: SelectV2Option[] = Array.from({ length: 5000 }, (_, i) => ({
   value: i,

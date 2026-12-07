@@ -32,13 +32,40 @@ export function optionLabelText(option: SelectV2Option): string {
   );
 }
 
-// Every whitespace-separated word of the input must appear somewhere in the
-// option's text, in any order — so "Abel Emm" finds "Abel Macejkovic Emmerich".
+function splitWords(text: string): string[] {
+  return text.trim().toLowerCase().split(/\s+/).filter(Boolean);
+}
+
+/** Whether each search word can be paired with its own, different option
+ *  word that contains it. Small backtracking search: option texts and
+ *  queries are a handful of words, so this stays cheap. */
+function eachWordMatchesDistinct(searchWords: string[], optionWords: string[]): boolean {
+  // Longest first: they have the fewest candidates, so dead ends show up early.
+  const ordered = [...searchWords].sort((a, b) => b.length - a.length);
+  const used = new Array<boolean>(optionWords.length).fill(false);
+  const assign = (index: number): boolean => {
+    const word = ordered[index];
+    if (word === undefined) return true;
+    for (const [i, optionWord] of optionWords.entries()) {
+      if (used[i] || !optionWord.includes(word)) continue;
+      used[i] = true;
+      if (assign(index + 1)) return true;
+      used[i] = false;
+    }
+    return false;
+  };
+  return assign(0);
+}
+
+// Every whitespace-separated word of the input must appear in the option's
+// text, in any order — so "Abel Emm" finds "Abel Macejkovic Emmerich". Each
+// search word needs its own option word, so "Hakob Hakobyan" doesn't match
+// "Aram Hakobyan" just because "hakob" is also part of "hakobyan".
 export function matchesSearch(option: SelectV2Option, inputValue: string): boolean {
-  const words = inputValue.trim().toLowerCase().split(/\s+/).filter(Boolean);
-  if (words.length === 0) return true;
-  const haystack = `${optionLabelText(option)} ${String(option.value)}`.toLowerCase();
-  return words.every((word) => haystack.includes(word));
+  const searchWords = splitWords(inputValue);
+  if (searchWords.length === 0) return true;
+  const optionWords = splitWords(`${optionLabelText(option)} ${String(option.value)}`);
+  return eachWordMatchesDistinct(searchWords, optionWords);
 }
 
 export function sortSelectedFirst(
