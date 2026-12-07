@@ -16,27 +16,27 @@ const variantStyles: Record<
   { container: string; iconColor: string; DefaultIcon: LucideIcon }
 > = {
   success: {
-    container: 'bg-green-50 border-green-200',
+    container: 'bg-green-50 border-green-200 dark:bg-bg-brand-lighter dark:border-green-500',
     iconColor: 'text-green-600',
     DefaultIcon: CheckCircle2,
   },
   warning: {
-    container: 'bg-yellow-50 border-yellow-200',
+    container: 'bg-yellow-50 border-yellow-200 dark:bg-bg-warning-lighter dark:border-yellow-500',
     iconColor: 'text-yellow-800',
     DefaultIcon: AlertTriangle,
   },
   danger: {
-    container: 'bg-red-50 border-red-200',
+    container: 'bg-red-50 border-red-200 dark:bg-bg-danger-lighter dark:border-red-500',
     iconColor: 'text-red-700',
     DefaultIcon: XCircle,
   },
   info: {
-    container: 'bg-blue-50 border-blue-200',
+    container: 'bg-blue-50 border-blue-200 dark:bg-bg-info-lighter dark:border-blue-500',
     iconColor: 'text-blue-700',
     DefaultIcon: Info,
   },
   discovery: {
-    container: 'bg-purple-50 border-purple-200',
+    container: 'bg-purple-50 border-purple-200 dark:bg-purple-900/30 dark:border-purple-500',
     iconColor: 'text-purple-700',
     DefaultIcon: Sparkles,
   },
