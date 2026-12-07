@@ -32,13 +32,25 @@ export function optionLabelText(option: SelectV2Option): string {
   );
 }
 
-// Every whitespace-separated word of the input must appear somewhere in the
-// option's text, in any order — so "Abel Emm" finds "Abel Macejkovic Emmerich".
+// Same rule as the previous library's `filterSearchData`: search words are
+// checked longest first, and each one found is cut out of the option text, so
+// the next word has to match somewhere else. "Abel Emm" finds "Abel Macejkovic
+// Emmerich" (any order), but "Hakob Hakobyan" doesn't find "Aram Hakobyan":
+// once "hakobyan" is cut out, there's no "hakob" left.
 export function matchesSearch(option: SelectV2Option, inputValue: string): boolean {
-  const words = inputValue.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const words = inputValue
+    .toLowerCase()
+    .split(/\s+/)
+    .filter(Boolean)
+    .sort((a, b) => b.length - a.length);
   if (words.length === 0) return true;
-  const haystack = `${optionLabelText(option)} ${String(option.value)}`.toLowerCase();
-  return words.every((word) => haystack.includes(word));
+  let remaining = `${optionLabelText(option)} ${String(option.value)}`.toLowerCase();
+  for (const word of words) {
+    const index = remaining.indexOf(word);
+    if (index === -1) return false;
+    remaining = remaining.slice(0, index) + remaining.slice(index + word.length);
+  }
+  return true;
 }
 
 export function sortSelectedFirst(

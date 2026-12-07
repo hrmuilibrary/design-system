@@ -192,7 +192,9 @@ like a native sibling rather than a third-party widget.
 Typing filters options word by word: every word in the search box must
 appear somewhere in the option's `searchText` (or its string `label`), in any
 order and ignoring case. `Abel Emm` and `Emmerich Abel` both find
-`Abel Macejkovic Emmerich`. The multi-select "Select all" row counts with the
+`Abel Macejkovic Emmerich`. Words are checked longest first, and each one
+found is used up, so it can't count for another word: `Hakob Hakobyan` finds
+`Hakob Hakobyan` but not `Aram Hakobyan` (same rule as the previous library). The multi-select "Select all" row counts with the
 same rule. Pass your own `filterOption` to replace it; async selects
 (`loadOptions`) leave filtering to the server and are not affected.
 
