@@ -418,8 +418,8 @@ function TableV2Inner<TData, TValue = unknown>(
 
   const resolvedColumns = useMemo(() => {
     if (!enableRowSelection || columns.some((column) => column.id === 'select')) return columns;
-    return [createSelectionColumn<TData>(), ...columns];
-  }, [columns, enableRowSelection]);
+    return [createSelectionColumn<TData>(dataTestId), ...columns];
+  }, [columns, enableRowSelection, dataTestId]);
 
   const table = useReactTable({
     data,

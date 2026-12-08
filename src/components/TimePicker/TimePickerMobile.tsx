@@ -165,7 +165,11 @@ export function TimePickerMobile({
         <Clock className="h-4 w-4 shrink-0 text-fg-secondary" aria-hidden />
       </button>
       {errorText ? (
-        <p id={`${triggerId}-error`} className="text-p-sm text-fg-danger">
+        <p
+          id={`${triggerId}-error`}
+          data-test-id={testId('error')}
+          className="text-p-sm text-fg-danger"
+        >
           {errorText}
         </p>
       ) : helperText ? (

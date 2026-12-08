@@ -10,6 +10,7 @@ import {
   Pencil,
 } from 'lucide-react';
 import { cn } from '../../lib/cn';
+import { createTestId } from '../../lib/testId';
 import { RequiredMark } from '../../lib/RequiredMark';
 import { Button } from '../Button';
 import type {
@@ -186,7 +187,11 @@ export const Upload = forwardRef<HTMLDivElement, UploadProps>(function Upload(
   );
 
   const errorRow = errorText ? (
-    <p id={`${reactId}-error`} className="text-p-sm text-red-700">
+    <p
+      id={`${reactId}-error`}
+      data-test-id={createTestId(dataTestId)('error')}
+      className="text-p-sm text-red-700"
+    >
       {errorText}
     </p>
   ) : null;
@@ -423,6 +428,7 @@ export const UploadItem = forwardRef<HTMLDivElement, UploadItemProps>(function U
           type="button"
           onClick={onRemove}
           aria-label="Remove"
+          data-test-id={createTestId(dataTestId)('remove')}
           className="shrink-0 p-1 rounded-md text-fg-tertiary hover:text-fg-default hover:bg-bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
         >
           {status === 'completed' ? <Trash2 className="h-4 w-4" /> : <X className="h-4 w-4" />}
