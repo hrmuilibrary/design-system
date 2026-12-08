@@ -87,6 +87,16 @@ function isDayDisabled(
   return !!filterDate && !filterDate(date);
 }
 
+// With nothing selected, today is moved into [minDate, maxDate] so the first
+// month shown always has something to pick.
+function getInitialView(selected: Date | null | undefined, minDate?: Date, maxDate?: Date) {
+  if (selected) return startOfMonth(selected);
+  const today = startOfDay(new Date());
+  if (minDate && today < startOfDay(minDate)) return startOfMonth(minDate);
+  if (maxDate && today > startOfDay(maxDate)) return startOfMonth(maxDate);
+  return startOfMonth(today);
+}
+
 function formatDate(date: Date, format: string): string {
   const dd = String(date.getDate()).padStart(2, '0');
   const MM = String(date.getMonth() + 1).padStart(2, '0');
@@ -148,7 +158,8 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   const reactId = useId();
   const triggerId = id ?? reactId;
   const [open, setOpen] = useState(false);
-  const [view, setView] = useState<Date>(value ?? rangeValue?.start ?? new Date());
+  const selectedAnchor = range ? rangeValue?.start : value;
+  const [view, setView] = useState<Date>(() => getInitialView(selectedAnchor, minDate, maxDate));
   const [hoverEnd, setHoverEnd] = useState<Date | null>(null);
   const [popoverEl, setPopoverEl] = useState<HTMLDivElement | null>(null);
 
@@ -199,6 +210,11 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
     : value
       ? formatDate(value, format)
       : '';
+
+  function toggleOpen() {
+    if (!open) setView(getInitialView(selectedAnchor, minDate, maxDate));
+    setOpen(!open);
+  }
 
   function pick(date: Date) {
     if (!range) {
@@ -270,7 +286,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
           aria-invalid={hasError || undefined}
           aria-required={required || undefined}
           aria-describedby={describedBy}
-          onClick={() => setOpen((v) => !v)}
+          onClick={toggleOpen}
           className={cn(
             'inline-flex items-center gap-2 rounded-lg border bg-bg-default text-left transition-colors focus-visible:outline-none focus-visible:ring-2',
             hasError ? 'border-red-600' : 'border-border-default',

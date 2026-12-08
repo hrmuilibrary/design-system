@@ -113,6 +113,29 @@ export const MinMaxDates: Story = {
   },
 };
 
+export const OpensOnFirstSelectableMonth: Story = {
+  name: 'Opens on first selectable month',
+  render: (args) => {
+    function FutureRangeDemo() {
+      const [value, setValue] = useState<Date | null>(null);
+      const nextYear = new Date().getFullYear() + 1;
+      return (
+        <DatePicker
+          {...args}
+          value={value}
+          onChange={setValue}
+          minDate={new Date(nextYear, 0, 1)}
+          maxDate={new Date(nextYear, 11, 31)}
+        />
+      );
+    }
+    return <FutureRangeDemo />;
+  },
+  args: {
+    label: 'Vacation start (next year only)',
+  },
+};
+
 export const ExcludedDates: Story = {
   name: 'Excluded dates',
   render: (args) => {

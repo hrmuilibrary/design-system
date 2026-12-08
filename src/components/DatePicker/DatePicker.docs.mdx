@@ -66,6 +66,11 @@ joins the same set of constraints — an arbitrary per-day predicate that
 disables any day it rejects, evaluated alongside `minDate`/`maxDate`/
 `excludeDates` rather than instead of them.
 
+Each time the calendar opens it shows the month of the selected date (the
+range start in range mode). With nothing selected it shows the current
+month, moved forward to `minDate` or back to `maxDate` when today is
+outside them, so the first month on screen always has a day to pick.
+
 ## Non-working days and today
 
 Pass non-working days and holidays as `excludeDates`. They can't be picked
