@@ -3,6 +3,7 @@ import { SearchX } from 'lucide-react';
 import { cn } from '../../lib/cn';
 import { IconTile } from '../IconTile';
 import { Text } from '../Text';
+import { createTestId } from '../../lib/testId';
 import type { EmptyProps, EmptySize } from './Empty.types';
 
 const containerStyles: Record<EmptySize, string> = {
@@ -19,6 +20,8 @@ export const Empty = forwardRef<HTMLDivElement, EmptyProps>(function Empty(
   { size = 'lg', title, description, illustration, action, className, dataTestId, ...rest },
   ref,
 ) {
+  const testId = createTestId(dataTestId);
+
   return (
     <div
       ref={ref}
@@ -34,12 +37,23 @@ export const Empty = forwardRef<HTMLDivElement, EmptyProps>(function Empty(
         <IconTile icon={SearchX} tone="gray" shape="circle" size={illustrationSize[size]} />
       )}
       {title && (
-        <Text as="h3" variant={size === 'lg' ? 'h-sm' : 'h-xs'} weight="semibold" className="mt-2">
+        <Text
+          as="h3"
+          variant={size === 'lg' ? 'h-sm' : 'h-xs'}
+          weight="semibold"
+          className="mt-2"
+          dataTestId={testId('title')}
+        >
           {title}
         </Text>
       )}
       {description && (
-        <Text variant={size === 'lg' ? 'p-sm' : 'p-xs'} color="secondary" className="max-w-sm">
+        <Text
+          variant={size === 'lg' ? 'p-sm' : 'p-xs'}
+          color="secondary"
+          className="max-w-sm"
+          dataTestId={testId('description')}
+        >
           {description}
         </Text>
       )}

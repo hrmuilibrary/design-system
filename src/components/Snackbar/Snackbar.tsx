@@ -114,6 +114,7 @@ export function SnackbarProvider({
                       key={i.id}
                       role="status"
                       data-test-id={i.dataTestId}
+                      data-type={i.variant ?? 'neutral'}
                       className={cn(
                         'pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-lg shadow-z4',
                         container,

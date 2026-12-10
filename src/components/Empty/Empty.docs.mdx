@@ -38,3 +38,9 @@ convention as `Card`'s `header`/`footer` and `Modal`'s `footer`.
 `Empty` forwards its ref to the root `<div>` and spreads all native
 `<div>` attributes, so it composes with the rest of the library without a
 separate "as child" API.
+
+## QA hooks
+
+When `dataTestId` is set, the title and description render as
+`${dataTestId}-title` and `${dataTestId}-description`. Nothing extra is
+rendered without it. _Changelog (1.21.0): added the derived title/description ids._
