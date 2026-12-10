@@ -1,5 +1,6 @@
 import type { CSSProperties } from 'react';
 import type { Column, ColumnDef } from '@tanstack/react-table';
+import { createTestId } from '../../lib/testId';
 import { Checkbox } from '../Checkbox';
 import { TableV2RowActionsMenu } from './TableV2RowActions';
 import type { TableV2Align, TableV2Density, TableV2RowAction } from './TableV2.types';
@@ -15,8 +16,12 @@ export const alignStyles: Record<TableV2Align, string> = {
   right: 'text-right',
 };
 
-/** Prepended to `columns` when `enableRowSelection` is on and no `'select'` column exists already. */
-export function createSelectionColumn<TData>(): ColumnDef<TData, unknown> {
+/**
+ * Prepended to `columns` when `enableRowSelection` is on and no `'select'` column exists already.
+ * With a `dataTestId` prefix the checkboxes get `${prefix}-select-all` and `${prefix}-row_select-${row.id}`.
+ */
+export function createSelectionColumn<TData>(dataTestId?: string): ColumnDef<TData, unknown> {
+  const testId = createTestId(dataTestId);
   return {
     id: 'select',
     size: 40,
@@ -29,6 +34,7 @@ export function createSelectionColumn<TData>(): ColumnDef<TData, unknown> {
     header: ({ table }) => (
       <Checkbox
         aria-label="Select all rows"
+        dataTestId={testId('select-all')}
         checked={table.getIsAllRowsSelected()}
         indeterminate={table.getIsSomeRowsSelected() && !table.getIsAllRowsSelected()}
         onChange={table.getToggleAllRowsSelectedHandler()}
@@ -37,6 +43,7 @@ export function createSelectionColumn<TData>(): ColumnDef<TData, unknown> {
     cell: ({ row }) => (
       <Checkbox
         aria-label="Select row"
+        dataTestId={testId(`row_select-${row.id}`)}
         checked={row.getIsSelected()}
         disabled={!row.getCanSelect()}
         indeterminate={row.getIsSomeSelected()}

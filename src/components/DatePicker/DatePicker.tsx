@@ -427,7 +427,11 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
           )}
       </div>
       {errorText ? (
-        <p id={`${triggerId}-error`} className="text-p-sm text-red-700">
+        <p
+          id={`${triggerId}-error`}
+          data-test-id={testId('error')}
+          className="text-p-sm text-red-700"
+        >
           {errorText}
         </p>
       ) : helperText ? (
