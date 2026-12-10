@@ -1,9 +1,10 @@
-import type { ReactNode } from 'react';
+import type { HTMLAttributes, ReactNode } from 'react';
 import type { BaseProps } from '../../types';
 
 export type ModalSize = 'sm' | 'md' | 'lg' | 'xl' | '2xl';
 
-export interface ModalProps extends BaseProps {
+/** Remaining native `<div>` attributes (e.g. `data-*`, `aria-*`) are spread onto the panel element that carries `data-test-id`. */
+export interface ModalProps extends Omit<HTMLAttributes<HTMLDivElement>, 'title'>, BaseProps {
   /** Whether the modal is mounted and visible. Nothing renders (not even to the portal) when false. */
   open: boolean;
   /** Called when the user presses Escape, clicks the overlay (if enabled), or clicks the close button. */
