@@ -2,6 +2,7 @@ import { forwardRef, useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/cn';
+import { createTestId } from '../../lib/testId';
 import { mergeRefs } from '../../lib/mergeRefs';
 import { PortalContext } from '../../lib/PortalContext';
 import { useHideBodyScroll } from '../../hooks';
@@ -28,9 +29,11 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
     showClose = true,
     className,
     dataTestId,
+    ...rest
   },
   ref,
 ) {
+  const testId = createTestId(dataTestId);
   const dialogRef = useRef<HTMLDialogElement>(null);
   // Exposed to descendants so their floating content portals inside this top-layer dialog.
   const [dialogEl, setDialogEl] = useState<HTMLDialogElement | null>(null);
@@ -79,6 +82,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
         aria-hidden
       />
       <div
+        {...rest}
         ref={mergeRefs(panelRef, ref)}
         tabIndex={-1}
         data-test-id={dataTestId}
@@ -93,7 +97,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
             <div className="flex-1 min-w-0">
               {title && (
                 <h2
-                  data-test-id={dataTestId ? `${dataTestId}-modal-title` : undefined}
+                  data-test-id={testId('modal-title')}
                   className="text-h-xs font-semibold text-fg-default"
                 >
                   {title}
@@ -101,7 +105,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
               )}
               {description && (
                 <p
-                  data-test-id={dataTestId ? `${dataTestId}-modal-subtitle` : undefined}
+                  data-test-id={testId('modal-subtitle')}
                   className="mt-1 text-p-std text-fg-secondary"
                 >
                   {description}
@@ -113,7 +117,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                data-test-id={dataTestId ? `${dataTestId}-modal-close-button` : undefined}
+                data-test-id={testId('modal-close-button')}
                 className="-mr-2 -mt-2 p-2 rounded-md text-fg-secondary hover:text-fg-default hover:bg-bg-subtle focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-300"
               >
                 <X className="h-5 w-5" />
@@ -121,7 +125,11 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
             )}
           </div>
         )}
-        {children && <div className="px-6 pb-6 overflow-y-auto">{children}</div>}
+        {children && (
+          <div data-test-id={testId('modal-body')} className="px-6 pb-6 overflow-y-auto">
+            {children}
+          </div>
+        )}
         {footer && (
           <div className="flex items-center justify-end gap-2 px-6 py-4 border-t border-border-default bg-bg-container rounded-b-xl">
             {footer}

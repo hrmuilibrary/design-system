@@ -79,3 +79,15 @@ const [open, setOpen] = useState(false);
   Are you sure?
 </Modal>
 ```
+
+## QA hooks
+
+When `dataTestId` is set, the panel carries `data-test-id`, and the title,
+subtitle, close button and body render `${dataTestId}-modal-title`,
+`-modal-subtitle`, `-modal-close-button` and `-modal-body`. Nothing extra is
+rendered without it.
+
+Any other native `<div>` attribute (e.g. `data-action="submit"`) is spread
+onto the same panel element as `data-test-id`.
+
+_Changelog (1.22.0): added the `-modal-body` id and forwarding of native/`data-*` attributes to the panel._

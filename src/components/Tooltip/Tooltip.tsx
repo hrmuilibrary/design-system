@@ -1,6 +1,7 @@
 import { createPortal } from 'react-dom';
 import { cloneElement, forwardRef, isValidElement, useId, useRef, useState } from 'react';
 import { cn } from '../../lib/cn';
+import { createTestId } from '../../lib/testId';
 import { mergeRefs } from '../../lib/mergeRefs';
 import { useFloatingPosition, type FloatingSide } from '../../lib/useFloatingPosition';
 import { usePortalContainer } from '../../lib/PortalContext';
@@ -47,6 +48,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
   },
   ref,
 ) {
+  const testId = createTestId(dataTestId);
   const [open, setOpen] = useState(false);
   const [panelEl, setPanelEl] = useState<HTMLSpanElement | null>(null);
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -130,6 +132,7 @@ export const Tooltip = forwardRef<HTMLSpanElement, TooltipProps>(function Toolti
       ref={effectivePortalTarget ? setPanelEl : undefined}
       role="tooltip"
       id={tooltipId}
+      data-test-id={testId('content')}
       style={{
         ...(effectivePortalTarget ? style : undefined),
         ...portalColorStyle,
