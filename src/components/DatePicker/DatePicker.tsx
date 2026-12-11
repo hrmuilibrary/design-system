@@ -159,7 +159,7 @@ export const DatePicker = forwardRef<HTMLButtonElement, DatePickerProps>(functio
   const triggerId = id ?? reactId;
   const [open, setOpen] = useState(false);
   const selectedAnchor = range ? rangeValue?.start : value;
-  const [view, setView] = useState<Date>(() => getInitialView(selectedAnchor, minDate, maxDate));
+  const [view, setView] = useState<Date>(() => new Date());
   const [hoverEnd, setHoverEnd] = useState<Date | null>(null);
   const [popoverEl, setPopoverEl] = useState<HTMLDivElement | null>(null);
 
