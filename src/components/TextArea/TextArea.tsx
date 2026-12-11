@@ -1,6 +1,7 @@
 import { forwardRef, useId, useState, type ChangeEvent } from 'react';
 import { cn } from '../../lib/cn';
 import { RequiredMark } from '../../lib/RequiredMark';
+import { createTestId } from '../../lib/testId';
 import type { TextAreaProps } from './TextArea.types';
 
 export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function TextArea(
@@ -28,6 +29,7 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
 ) {
   const reactId = useId();
   const inputId = id ?? reactId;
+  const testId = createTestId(dataTestId);
   const hasError = error || !!errorText;
   const describedBy = errorText ? `${inputId}-error` : helperText ? `${inputId}-help` : undefined;
 
@@ -90,7 +92,11 @@ export const TextArea = forwardRef<HTMLTextAreaElement, TextAreaProps>(function 
       <div className="flex items-start justify-between gap-2">
         <div className="flex-1 min-w-0">
           {errorText ? (
-            <p id={`${inputId}-error`} className="text-p-sm text-red-700">
+            <p
+              id={`${inputId}-error`}
+              data-test-id={testId('error')}
+              className="text-p-sm text-red-700"
+            >
               {errorText}
             </p>
           ) : helperText ? (

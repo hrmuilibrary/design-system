@@ -48,3 +48,10 @@ app-level override always wins over the size defaults:
   <Button>Hover me</Button>
 </Tooltip>
 ```
+
+## QA hooks
+
+When `dataTestId` is set, it renders on the wrapper around the trigger, and
+the `role="tooltip"` element (present only while the tooltip is shown)
+renders `${dataTestId}-content`. Nothing extra is rendered without it.
+_Changelog (1.22.0): added the `-content` id._

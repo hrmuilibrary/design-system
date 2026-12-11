@@ -147,6 +147,12 @@ function MultiValueRemove(props: Readonly<ComponentProps<typeof RSComponents.Mul
       innerProps={{
         ...props.innerProps,
         'aria-label': `Remove ${optionLabelText(props.data as SelectV2Option)}`,
+        ...{
+          'data-test-id': selectTestId(
+            props.selectProps,
+            `chip-${String((props.data as SelectV2Option).value)}-remove`,
+          ),
+        },
       }}
     >
       <X className="h-3 w-3" aria-hidden />
@@ -162,7 +168,15 @@ function MultiValueRemove(props: Readonly<ComponentProps<typeof RSComponents.Mul
 function MultiValue(props: Readonly<ComponentProps<typeof RSComponents.MultiValue>>) {
   const { visibleTagCount } = props.selectProps as unknown as { visibleTagCount?: number };
   if (visibleTagCount === undefined || props.index < visibleTagCount) {
-    return <RSComponents.MultiValue {...props} />;
+    return (
+      <RSComponents.MultiValue
+        {...props}
+        innerProps={withTestId(
+          props.innerProps,
+          selectTestId(props.selectProps, `chip-${String((props.data as SelectV2Option).value)}`),
+        )}
+      />
+    );
   }
   if (props.index === visibleTagCount) {
     const total = Array.isArray(props.selectProps.value) ? props.selectProps.value.length : 0;
@@ -783,7 +797,11 @@ export const SelectV2 = forwardRef<Instance, SelectV2Props>(function SelectV2(pr
         </div>
       )}
       {errorText ? (
-        <p id={`${inputId}-error`} className="text-p-sm text-fg-danger">
+        <p
+          id={`${inputId}-error`}
+          data-test-id={createTestId(dataTestId)('error')}
+          className="text-p-sm text-fg-danger"
+        >
           {errorText}
         </p>
       ) : helperText ? (

@@ -1,6 +1,7 @@
 import { createContext, forwardRef, useContext, useId, type ChangeEvent } from 'react';
 import { cn } from '../../lib/cn';
 import { RequiredMark } from '../../lib/RequiredMark';
+import { createTestId } from '../../lib/testId';
 import { isSameOptionValue } from '../../lib/optionValue';
 import type { RadioGroupProps, RadioProps, RadioSize, RadioValue } from './Radio.types';
 
@@ -39,6 +40,7 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
 ) {
   const reactName = useId();
   const groupName = name ?? reactName;
+  const testId = createTestId(dataTestId);
   const labelId = `${reactName}-label`;
   const hasError = error || !!errorText;
   const describedBy = errorText
@@ -83,7 +85,11 @@ export const RadioGroup = forwardRef<HTMLDivElement, RadioGroupProps>(function R
           )}
           {groupEl}
           {errorText ? (
-            <p id={`${reactName}-error`} className="text-p-sm text-red-700">
+            <p
+              id={`${reactName}-error`}
+              data-test-id={testId('error')}
+              className="text-p-sm text-red-700"
+            >
               {errorText}
             </p>
           ) : helperText ? (

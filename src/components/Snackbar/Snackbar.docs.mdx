@@ -99,6 +99,11 @@ Because there's no `<Snackbar />` JSX element for a consumer to attach
   `SnackbarItem`), rendered as `data-test-id` on that specific toast's
   root element — see the "Tagging a toast with dataTestId" story.
 
+Every toast root also renders `data-type` with its variant (`success`,
+`danger`, `warning`, `info`, `neutral`) — always present, independent of
+`dataTestId` — so QA can tell a success notice from an error one without
+relying on text or colour. _Changelog (1.21.0): added `data-type`._
+
 ## Position
 
 `SnackbarProvider` takes a `position` prop (`top-left`, `top-center`,

@@ -114,7 +114,11 @@ export const Checkbox = forwardRef<HTMLInputElement, CheckboxProps>(function Che
             </span>
           )}
           {errorText ? (
-            <span id={`${inputId}-error`} className="text-p-sm text-red-700 leading-snug">
+            <span
+              id={`${inputId}-error`}
+              data-test-id={testId('error')}
+              className="text-p-sm text-red-700 leading-snug"
+            >
               {errorText}
             </span>
           ) : (

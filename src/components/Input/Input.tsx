@@ -32,12 +32,17 @@ const iconSlotSize: Record<InputSize, string> = {
 interface InputMessageProps {
   id: string;
   isError: boolean;
+  dataTestId?: string;
   children: ReactNode;
 }
 
-function InputMessage({ id, isError, children }: Readonly<InputMessageProps>) {
+function InputMessage({ id, isError, dataTestId, children }: Readonly<InputMessageProps>) {
   return (
-    <p id={id} className={cn('text-p-sm', isError ? 'text-red-700' : 'text-fg-secondary')}>
+    <p
+      id={id}
+      data-test-id={dataTestId}
+      className={cn('text-p-sm', isError ? 'text-red-700' : 'text-fg-secondary')}
+    >
       {children}
     </p>
   );
@@ -160,7 +165,11 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
         )}
       </div>
       {message && (
-        <InputMessage id={messageId} isError={!!errorText}>
+        <InputMessage
+          id={messageId}
+          isError={!!errorText}
+          dataTestId={errorText ? testId('error') : undefined}
+        >
           {message}
         </InputMessage>
       )}
