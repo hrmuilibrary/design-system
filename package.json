@@ -1,9 +1,13 @@
 {
   "name": "@dinofront/design_system",
-  "version": "1.22.0",
+  "version": "1.22.1",
   "description": "Enterprise React component library and design system built on Tailwind CSS.",
   "type": "module",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/hrmuilibrary/design-system.git"
+  },
   "sideEffects": [
     "**/*.css"
   ],
