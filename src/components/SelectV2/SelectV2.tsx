@@ -495,13 +495,11 @@ export const SelectV2 = forwardRef<Instance, SelectV2Props>(function SelectV2(pr
   // input to drive `loadOptions`, and creatable ones need it to type a new
   // value, so both keep search on regardless of option count.
   const resolvedSearchable = searchable ?? (isAsync || creatable ? true : options.length >= 10);
-  const Component = (isAsync
-    ? creatable
-      ? AsyncCreatableSelect
-      : AsyncSelect
-    : creatable
-      ? CreatableSelect
-      : BaseSelect) as unknown as RSComponentType;
+  let SelectComponent = creatable ? CreatableSelect : BaseSelect;
+  if (isAsync) {
+    SelectComponent = creatable ? AsyncCreatableSelect : AsyncSelect;
+  }
+  const Component = SelectComponent as unknown as RSComponentType;
 
   const classNames = useMemo(
     () => buildClassNames(size, hasError, singleLine),
@@ -593,16 +591,17 @@ export const SelectV2 = forwardRef<Instance, SelectV2Props>(function SelectV2(pr
   // Same rule as react-select's own state manager: the prop wins when given.
   const inputValue = inputValueProp ?? internalInputValue;
   const controlsInput =
-    isSelectAllEligible || inputValueProp !== undefined || onInputChangeProp !== undefined;
+    !!isMulti || inputValueProp !== undefined || onInputChangeProp !== undefined;
   // Since `inputValue` is controlled here, react-select's built-in clearing
   // (on `set-value` after a selection, `menu-close`, `input-blur`) only takes
   // effect if we honor every action, not just `input-change`.
   const handleInputChange = useCallback(
     (nextInputValue: string, actionMeta: InputActionMeta) => {
+      if (isMulti && actionMeta.action === 'set-value') return;
       setInternalInputValue(nextInputValue);
       onInputChangeProp?.(nextInputValue, actionMeta);
     },
-    [onInputChangeProp],
+    [isMulti, onInputChangeProp],
   );
 
   const visibleSelectableOptions = useMemo(() => {
