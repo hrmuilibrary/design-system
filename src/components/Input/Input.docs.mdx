@@ -34,6 +34,29 @@ up automatically:
 <Input label="Email address" error errorText="Please enter a valid email address." />
 ```
 
+## Input mask
+
+Pass `mask` to restrict and format typing. `9` = digit, `a` = letter,
+`*` = alphanumeric; every other character is a literal. No extra dependency
+is needed — the field is still the plain native `<input>` (so `ref` and all
+`aria-*` wiring are unchanged), and `onChange` receives a normal React change
+event whose `event.target.value` is the **masked** value:
+
+```tsx
+<Input mask="99h 99m" maskChar="_" label="Working time" />
+// typing 0830 -> onChange fires with e.target.value === "08h 30m"
+```
+
+- `maskChar` — placeholder for unfilled slots (default `"_"`); `null` shows
+  only what was typed.
+- `maskPlaceholder` — optional per-slot placeholder aligned to `mask`
+  (e.g. `"HHh MMm"`); with `maskChar={null}` it becomes the native placeholder.
+- A controlled `value` of `""`/`undefined` renders the empty mask
+  (`"__h __m"`), and a programmatic `setValue(name, "__h __m")` re-renders
+  it correctly. Use `isMaskEmpty(value, mask)` to treat `"__h __m"` as empty
+  in validation.
+- Paste is masked, and backspace/delete step over literals.
+
 ## Label addons
 
 `labelAddons` renders content on the label row, to the right of the label

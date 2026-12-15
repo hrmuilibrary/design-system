@@ -4,6 +4,7 @@ import { cn } from '../../lib/cn';
 import { RequiredMark } from '../../lib/RequiredMark';
 import type { InputProps, InputSize } from './Input.types';
 import { createTestId } from '../../lib/testId';
+import { useMaskedInput } from './useMaskedInput';
 
 const sizeStyles: Record<InputSize, string> = {
   lg: 'h-12 text-p-md',
@@ -66,6 +67,9 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
     wrapperClassName,
     required,
     dataTestId,
+    mask,
+    maskChar,
+    maskPlaceholder,
     ...rest
   },
   ref,
@@ -79,6 +83,19 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   const describedBy = message ? messageId : undefined;
 
   const testId = createTestId(dataTestId);
+
+  const maskProps = useMaskedInput({
+    mask,
+    maskChar,
+    maskPlaceholder,
+    isControlled: 'value' in rest,
+    value: rest.value,
+    defaultValue: rest.defaultValue,
+    onChange: rest.onChange,
+    onFocus: rest.onFocus,
+    onClick: rest.onClick,
+    placeholder: rest.placeholder,
+  });
 
   return (
     <div className={cn('flex flex-col gap-1.5 w-full', wrapperClassName)} data-test-id={dataTestId}>
@@ -144,6 +161,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
               className,
             )}
             {...rest}
+            {...maskProps}
           />
           {(rightIcon || hasError) && (
             <span

@@ -16,4 +16,22 @@ export interface InputProps extends Omit<InputHTMLAttributes<HTMLInputElement>, 
   rightAddon?: ReactNode;
   error?: boolean;
   wrapperClassName?: string;
+  /**
+   * Input mask pattern. `9` = digit, `a` = letter, `*` = alphanumeric; any
+   * other character is a literal, e.g. `"99h 99m"` or `"(999) 999-9999"`.
+   * `onChange`'s `event.target.value` is the masked value (`"08h 30m"`).
+   * A controlled empty/undefined `value` renders the empty mask (`"__h __m"`).
+   */
+  mask?: string;
+  /**
+   * Placeholder character for unfilled mask slots. Defaults to `"_"`.
+   * `null` shows no placeholder characters (only what has been typed).
+   */
+  maskChar?: string | null;
+  /**
+   * Optional full placeholder for unfilled slots, aligned to `mask` by index,
+   * e.g. `"__h __m"` or `"HHh MMm"`. When `maskChar` is `null` it is used as
+   * the native `placeholder` instead.
+   */
+  maskPlaceholder?: string | null;
 }

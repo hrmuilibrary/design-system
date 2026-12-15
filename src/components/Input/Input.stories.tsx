@@ -1,6 +1,11 @@
 import type { Meta, StoryObj } from '@storybook/react-vite';
 import { Info, Mail, Search } from 'lucide-react';
+import { useState } from 'react';
+import * as yup from 'yup';
 import { Input } from './Input';
+import { FormContainer } from '../FormContainer';
+import { FormField } from '../FormField';
+import { isMaskEmpty } from '../../lib/mask';
 import { Tooltip } from '../Tooltip';
 
 const meta = {
@@ -129,5 +134,70 @@ export const AllSizes: Story = {
         <Input key={size} {...args} size={size} label={`Size: ${size}`} />
       ))}
     </div>
+  ),
+};
+
+const MaskTime = (args: React.ComponentProps<typeof Input>) => {
+  const [value, setValue] = useState('');
+  return (
+    <Input
+      {...args}
+      value={value}
+      onChange={(e) => setValue(e.target.value)}
+      helperText={`value: "${value || '(empty)'}"`}
+    />
+  );
+};
+
+export const MaskTime_: Story = {
+  name: 'Mask – time (99h 99m)',
+  args: { mask: '99h 99m', maskChar: '_', label: 'Working time', placeholder: undefined },
+  render: (args) => <MaskTime {...args} />,
+};
+
+export const MaskPhone: Story = {
+  name: 'Mask – phone',
+  args: { mask: '(999) 999-9999', maskChar: null, label: 'Phone', maskPlaceholder: '(555) 555-5555' },
+  render: (args) => <MaskTime {...args} />,
+};
+
+export const MaskWithError: Story = {
+  name: 'Mask + error',
+  args: {
+    mask: '99h 99m',
+    maskChar: '_',
+    label: 'Working time',
+    errorText: 'Working time is required.',
+  },
+  render: (args) => <MaskTime {...args} helperText={undefined} />,
+};
+
+export const MaskDisabled: Story = {
+  name: 'Mask + disabled',
+  args: { mask: '99h 99m', maskChar: '_', label: 'Working time', disabled: true, value: '08h 30m' },
+};
+
+const maskSchema = yup.object({
+  workingTime: yup
+    .string()
+    .test('filled', 'Working time is required', (v) => !isMaskEmpty(v, '99h 99m'))
+    .test('complete', 'Enter hours and minutes', (v) => !v || !v.includes('_')),
+});
+
+export const MaskInFormField: Story = {
+  name: 'Mask in react-hook-form FormField',
+  render: () => (
+    <FormContainer
+      validationSchema={maskSchema}
+      defaultValues={{ workingTime: '' }}
+      onSubmit={() => {}}
+      buttons={[{ children: 'Submit', type: 'submit', variant: 'primary' }]}
+      mode="onSubmit"
+    >
+      <FormField
+        name="workingTime"
+        render={(props) => <Input {...props} mask="99h 99m" maskChar="_" label="Working time" />}
+      />
+    </FormContainer>
   ),
 };
