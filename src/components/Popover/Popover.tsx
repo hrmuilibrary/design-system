@@ -44,7 +44,7 @@ export function Popover({
   container,
   className,
   dataTestId,
-}: PopoverProps) {
+}: Readonly<PopoverProps>) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const isControlled = open !== undefined;
   const isOpen = isControlled ? open : internalOpen;
@@ -146,7 +146,7 @@ export function Popover({
             data-side={resolvedSide}
             data-test-id={dataTestId}
             style={style}
-            className="fixed z-50 max-w-60"
+            className="fixed z-50"
           >
             <div
               className={cn(
