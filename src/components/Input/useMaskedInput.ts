@@ -81,7 +81,8 @@ export function useMaskedInput({
   return {
     value: display,
     defaultValue: undefined,
-    placeholder: placeholder ?? (resolvedMaskChar === null ? (maskPlaceholder ?? undefined) : undefined),
+    placeholder:
+      placeholder ?? (resolvedMaskChar === null ? (maskPlaceholder ?? undefined) : undefined),
     onChange: (e: ChangeEvent<HTMLInputElement>) => {
       const el = e.currentTarget;
       const inputType = (e.nativeEvent as InputEvent).inputType;
