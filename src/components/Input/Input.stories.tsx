@@ -157,7 +157,12 @@ export const MaskTime_: Story = {
 
 export const MaskPhone: Story = {
   name: 'Mask – phone',
-  args: { mask: '(999) 999-9999', maskChar: null, label: 'Phone', maskPlaceholder: '(555) 555-5555' },
+  args: {
+    mask: '(999) 999-9999',
+    maskChar: null,
+    label: 'Phone',
+    maskPlaceholder: '(555) 555-5555',
+  },
   render: (args) => <MaskTime {...args} />,
 };
 

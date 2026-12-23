@@ -48,6 +48,7 @@ export default defineConfig({
         'react-select/creatable',
         'react-select/async-creatable',
         '@ncdai/react-wheel-picker',
+        /^dayjs($|\/)/,
       ],
       output: {
         preserveModules: false,

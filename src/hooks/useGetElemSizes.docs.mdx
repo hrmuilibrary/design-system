@@ -1,0 +1,32 @@
+import { Meta } from '@storybook/addon-docs/blocks';
+
+<Meta title="Hooks/useGetElemSizes" />
+
+# useGetElemSizes
+
+Reads the current size of an element, or zeros while there is no element.
+
+```tsx
+import { useState } from 'react';
+import { useGetElemSizes } from '@dinofront/design_system';
+
+function Panel() {
+  const [element, setElement] = useState<HTMLDivElement | null>(null);
+  const { height, scrollHeight } = useGetElemSizes(element);
+
+  return <div ref={setElement}>{scrollHeight > height ? 'Scrollable' : 'Fits'}</div>;
+}
+```
+
+## API
+
+```ts
+function useGetElemSizes(element: HTMLElement | null): {
+  width: number;
+  height: number;
+  scrollHeight: number;
+};
+```
+
+Pass the element itself, not a ref object. The size is read on each render;
+the hook does not watch for size changes.
