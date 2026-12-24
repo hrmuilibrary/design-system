@@ -14,6 +14,10 @@ const meta = {
       control: 'select',
       options: ['lg', 'sm'],
     },
+    locale: {
+      control: 'select',
+      options: ['en-US', 'hy-AM', 'ru-RU'],
+    },
   },
   decorators: [
     (Story) => (
@@ -31,6 +35,14 @@ export const Primary: Story = {};
 
 export const Small: Story = {
   args: { size: 'sm' },
+};
+
+export const Armenian: Story = {
+  args: { locale: 'hy-AM' },
+};
+
+export const Russian: Story = {
+  args: { locale: 'ru-RU' },
 };
 
 export const CustomCopy: Story = {
