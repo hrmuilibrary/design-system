@@ -10,6 +10,7 @@ import type {
   SnackbarVariant,
 } from './Snackbar.types';
 import { createTestId } from '../../lib/testId';
+import { registerSnackbar } from './notify';
 
 const variantStyles: Record<SnackbarVariant, { container: string; icon: LucideIcon }> = {
   success: { container: 'bg-gray-900 dark:bg-gray-700 text-white', icon: CheckCircle2 },
@@ -79,6 +80,8 @@ export function SnackbarProvider({
     },
     [dismiss],
   );
+
+  useEffect(() => registerSnackbar(show), [show]);
 
   useEffect(() => {
     const timerMap = timers.current;
