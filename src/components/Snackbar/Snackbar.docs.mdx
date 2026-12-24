@@ -56,6 +56,13 @@ Calling `useSnackbar()` outside a `SnackbarProvider` throws
 source implementation's fail-fast behavior rather than silently
 no-op-ing.
 
+## Failed requests
+
+`checkAuthorization(statusCode)` shows its own error snackbar for 400, 403
+and 500 responses, through the most recently mounted `SnackbarProvider`.
+The app only needs the provider; a message raised before it mounts is
+shown once it does. _Changelog (1.25.0): replaces the `onError` option._
+
 ## Props
 
 <Controls />

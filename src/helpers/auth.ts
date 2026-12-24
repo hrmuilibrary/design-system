@@ -1,3 +1,4 @@
+import { notify } from '../components/Snackbar/notify';
 import { STATUS_CODE, STORE_KEYS } from '../enums';
 import { getTranslationLocale } from './locale';
 import { clearStorage, removeLocalStorageItem } from './storage';
@@ -39,17 +40,10 @@ export const logout = (path = '/auth/logout'): void => {
   window.location.href = `${getModulePrefix()}${path}?returnUrl=${getEncodedReturnUrl()}`;
 };
 
-export interface CheckAuthorizationOptions {
-  /** Shows the error to the user. Without it, 400, 403 and 500 responses are silent. */
-  onError?: (message: string) => void;
-}
-
 /** Handles a failed request: 401 redirects to login (or to logout when the session is still
- *  active); 400, 403 and 500 pass a translated message to `onError`. */
-export const checkAuthorization = (
-  statusCode: STATUS_CODE,
-  { onError }: CheckAuthorizationOptions = {},
-): void => {
+ *  active); 400, 403 and 500 show a translated error snackbar, which needs a mounted
+ *  `SnackbarProvider`. */
+export const checkAuthorization = (statusCode: STATUS_CODE): void => {
   if (statusCode === STATUS_CODE.UNAUTHORIZED) {
     const baseUrl = `${window.location.origin}${getModulePrefix()}`;
     const loginUrl = `${baseUrl}${AUTH_ROUTES.login}?returnUrl=${getEncodedReturnUrl()}`;
@@ -75,9 +69,9 @@ export const checkAuthorization = (
   const messages = MESSAGES[getTranslationLocale()] ?? DEFAULT_MESSAGES;
 
   if (statusCode === STATUS_CODE.PERMISSION_DENIED) {
-    onError?.(messages.permissionDenied);
+    notify({ message: messages.permissionDenied, variant: 'danger' });
   }
   if (statusCode === STATUS_CODE.BAD_REQUEST || statusCode === STATUS_CODE.SERVER_ISSUE) {
-    onError?.(messages.badRequest);
+    notify({ message: messages.badRequest, variant: 'danger' });
   }
 };
