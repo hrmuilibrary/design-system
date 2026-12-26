@@ -44,6 +44,35 @@
     border-color: var(--color-border-default);
   }
 
+  /*
+   * Scrollbars: transparent track, semi-transparent thumb (more opaque on
+   * hover). Built from a semantic token so `.dark` overrides apply.
+   */
+  * {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--color-fg-tertiary) 40%, transparent) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+
+  ::-webkit-scrollbar-track,
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--color-fg-tertiary) 40%, transparent);
+    border-radius: 9999px;
+    background-clip: padding-box;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: color-mix(in srgb, var(--color-fg-tertiary) 70%, transparent);
+  }
+
   body {
     background-color: var(--color-bg-default);
     color: var(--color-fg-default);
