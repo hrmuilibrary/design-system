@@ -21,7 +21,6 @@ export enum STORE_KEYS {
   userInfo = 'userInfo',
   navigationInfo = 'navigationInfo',
   isNavMenuExpanded = 'isNavMenuExpanded',
-  isAuthenticated = 'isAuthenticated',
   personId = 'personId',
   isMobile = 'isMobile',
 }

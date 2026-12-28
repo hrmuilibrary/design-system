@@ -1,7 +1,7 @@
 import { notify } from '../components/Snackbar/notify';
-import { STATUS_CODE, STORE_KEYS } from '../enums';
+import { STATUS_CODE } from '../enums';
 import { getTranslationLocale } from './locale';
-import { clearStorage, removeLocalStorageItem } from './storage';
+import { clearStorage } from './storage';
 
 const AUTH_ROUTES = {
   login: '/auth/login',
@@ -49,7 +49,6 @@ export const checkAuthorization = (statusCode: STATUS_CODE): void => {
     const loginUrl = `${baseUrl}${AUTH_ROUTES.login}?returnUrl=${getEncodedReturnUrl()}`;
 
     const redirectToLogin = () => {
-      removeLocalStorageItem(STORE_KEYS.userActiveRole);
       window.location.href = loginUrl;
     };
 
