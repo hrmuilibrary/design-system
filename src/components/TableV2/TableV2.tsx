@@ -53,6 +53,7 @@ import {
   createSelectionColumn,
   densityStyles,
   getPinnedStyles,
+  isFromInteractiveElement,
 } from './TableV2.utils';
 import type { TableV2Props } from './TableV2.types';
 
@@ -254,7 +255,13 @@ function MobileRow<TData>({
   return (
     <div
       data-selected={row.getIsSelected() || undefined}
-      onClick={onRowClick ? () => onRowClick(row.original) : undefined}
+      onClick={
+        onRowClick
+          ? (event) => {
+              if (!isFromInteractiveElement(event)) onRowClick(row.original);
+            }
+          : undefined
+      }
       role={onRowClick ? 'button' : undefined}
       tabIndex={onRowClick ? 0 : undefined}
       className={cn(
@@ -522,7 +529,13 @@ function TableV2Inner<TData, TValue = unknown>(
       data-test-id={testId(`row-${getDataId(row)}`)}
       data-row-id={getDataId(row)}
       data-selected={row.getIsSelected() || undefined}
-      onClick={onRowClick ? () => onRowClick(row.original) : undefined}
+      onClick={
+        onRowClick
+          ? (event) => {
+              if (!isFromInteractiveElement(event)) onRowClick(row.original);
+            }
+          : undefined
+      }
       className={cn('group border-t border-border-default', onRowClick && 'cursor-pointer')}
     >
       {row.getVisibleCells().map((cell) => (
