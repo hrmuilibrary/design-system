@@ -144,6 +144,7 @@ export interface TableV2Props<TData, TValue = unknown> extends BaseProps {
    */
   maxBodyHeight?: number | string;
 
+  /** Not called for clicks on controls inside the row (checkbox, link, button, form field). */
   onRowClick?: (row: TData) => void;
 
   /** Replaces the default toolbar entirely. Pass `false` to render no toolbar. */

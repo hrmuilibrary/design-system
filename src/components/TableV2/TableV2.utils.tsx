@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react';
+import type { CSSProperties, MouseEvent } from 'react';
 import type { Column, ColumnDef } from '@tanstack/react-table';
 import { createTestId } from '../../lib/testId';
 import { Checkbox } from '../Checkbox';
@@ -69,6 +69,16 @@ export function createRowActionsColumn<TData>(
       <TableV2RowActionsMenu row={row.original} actions={getActions(row.original)} />
     ),
   };
+}
+
+const INTERACTIVE_SELECTOR =
+  'a[href], button, input, select, textarea, label, [role="button"], [role="checkbox"], [role="switch"], [role="menuitem"]';
+
+/** True when a row click started on a control inside the row, which handles the click itself. */
+export function isFromInteractiveElement({ target, currentTarget }: MouseEvent): boolean {
+  const control = (target as Element).closest(INTERACTIVE_SELECTOR);
+  // The mobile row is itself a `role="button"`, so it doesn't count.
+  return !!control && control !== currentTarget && currentTarget.contains(control);
 }
 
 /** Sticky inline styles for a pinned column/header cell — offsets by the running width of columns pinned ahead of it. */
