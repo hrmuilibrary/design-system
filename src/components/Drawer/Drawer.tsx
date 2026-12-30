@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/cn';
@@ -56,6 +56,9 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
   },
   ref,
 ) {
+  // Unique per instance, so stacked dialogs don't point at each other's heading.
+  const titleId = useId();
+  const descriptionId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   // Exposed to descendants so their floating content portals inside this top-layer dialog.
   const [dialogEl, setDialogEl] = useState<HTMLDialogElement | null>(null);
@@ -101,8 +104,8 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
         onClose();
       }}
       inert={state === 'exiting'}
-      aria-labelledby={title ? 'drawer-title' : undefined}
-      aria-describedby={description ? 'drawer-desc' : undefined}
+      aria-labelledby={title ? titleId : undefined}
+      aria-describedby={description ? descriptionId : undefined}
       className="fixed inset-0 z-50 m-0 h-full max-h-none w-full max-w-none overflow-clip border-0 bg-transparent p-0 text-inherit backdrop:bg-transparent"
       data-test-id={dataTestId}
     >
@@ -134,6 +137,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
             <div className="flex-1 min-w-0">
               {title && (
                 <h2
+                  id={titleId}
                   data-test-id={dataTestId ? `${dataTestId}-drawer-title` : undefined}
                   className="text-h-xs font-semibold text-fg-default"
                 >
@@ -142,6 +146,7 @@ export const Drawer = forwardRef<HTMLDivElement, DrawerProps>(function Drawer(
               )}
               {description && (
                 <p
+                  id={descriptionId}
                   data-test-id={dataTestId ? `${dataTestId}-drawer-subtitle` : undefined}
                   className="mt-1 text-p-std text-fg-secondary"
                 >
