@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useRef, useState } from 'react';
+import { forwardRef, useEffect, useId, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { X } from 'lucide-react';
 import { cn } from '../../lib/cn';
@@ -34,6 +34,9 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
   ref,
 ) {
   const testId = createTestId(dataTestId);
+  // Unique per instance, so stacked dialogs don't point at each other's heading.
+  const titleId = useId();
+  const descriptionId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   // Exposed to descendants so their floating content portals inside this top-layer dialog.
   const [dialogEl, setDialogEl] = useState<HTMLDialogElement | null>(null);
@@ -72,8 +75,8 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
         e.preventDefault();
         onClose();
       }}
-      aria-labelledby={title ? 'modal-title' : undefined}
-      aria-describedby={description ? 'modal-desc' : undefined}
+      aria-labelledby={title ? titleId : undefined}
+      aria-describedby={description ? descriptionId : undefined}
       className="fixed inset-0 z-50 m-0 flex h-full max-h-none w-full max-w-none items-center justify-center border-0 bg-transparent p-4 text-inherit backdrop:bg-transparent"
     >
       <div
@@ -97,6 +100,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
             <div className="flex-1 min-w-0">
               {title && (
                 <h2
+                  id={titleId}
                   data-test-id={testId('modal-title')}
                   className="text-h-xs font-semibold text-fg-default"
                 >
@@ -105,6 +109,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>(function Modal(
               )}
               {description && (
                 <p
+                  id={descriptionId}
                   data-test-id={testId('modal-subtitle')}
                   className="mt-1 text-p-std text-fg-secondary"
                 >
